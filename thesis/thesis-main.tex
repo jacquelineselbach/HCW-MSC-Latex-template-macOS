@@ -1,0 +1,52 @@
+% main.tex — Master Thesis (modular, German)
+\documentclass[12pt, a4paper, oneside]{scrreprt}
+
+% Load shared setup
+\usepackage{assets/hcw_thesis_setup}
+
+% Bibliography database
+\addbibresource{references.bib}
+
+\begin{document}
+
+% -------- Title page --------
+    \input{front/titlepage}
+
+% -------- Front matter (Roman numbering) --------
+    \pagenumbering{Roman}
+    \setcounter{page}{1}
+
+    \input{front/acknowledgments}
+    \input{front/abstract_de}
+    \input{front/abstract}
+    \input{front/abbrevations}
+
+% Inhaltsverzeichnis (auto-generated with correct page numbers)
+    \input{front/table_of_contents}
+
+    \cleardoublepage
+    \pagenumbering{arabic}
+
+% start figure/table numbering fresh in main matter:
+    \setcounter{figure}{0}
+    \setcounter{table}{0}
+
+% -------- Main matter --------
+    \input{chapters/00_introduction}
+    \input{chapters/02_chapter2}
+    \input{chapters/01_chapter1}
+
+% -------- Back matter --------
+    \cleardoublepage
+    \input{back/bibliography}
+    \cleardoublepage
+    \input{chapters/99_overview_ai}
+
+% Optional: Abbildungsverzeichnis & Tabellenverzeichnis in front matter
+    \input{front/list_of_figures}
+    \input{front/list_of_tables}
+
+% -------- Appendix --------
+    \input{back/appendix}
+
+\end{document}
